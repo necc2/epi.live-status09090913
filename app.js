@@ -701,3 +701,124 @@ loadData();
 setInterval(() => {
   loadData(false);
 }, 60 * 1000);
+
+
+// ==============================
+// ギフト分析
+// ==============================
+
+const GIFT_URL = "./gift_logs/events.jsonl";
+
+const giftPage = document.getElementById("gift-page");
+const listPage = document.getElementById("list-page");
+const detailPage = document.getElementById("detail-page");
+
+document.getElementById("gift-open-button").addEventListener("click", () => {
+  listPage.hidden = true;
+  detailPage.hidden = true;
+  giftPage.hidden = false;
+  loadGiftData();
+  window.scrollTo(0, 0);
+});
+
+document.getElementById("gift-back-button").addEventListener("click", () => {
+  giftPage.hidden = true;
+  detailPage.hidden = true;
+  listPage.hidden = false;
+  window.scrollTo(0, 0);
+});
+
+async function loadGiftData() {
+  const history = document.getElementById("gift-history");
+  const ranking = document.getElementById("gift-ranking");
+  const senderRanking = document.getElementById("gift-sender-ranking");
+
+  try {
+    const response = await fetch(`${GIFT_URL}?t=${Date.now()}`, {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const text = await response.text();
+
+    const records = text
+      .split(/\r?\n/)
+      .filter(line => line.trim())
+      .map(line => JSON.parse(line));
+
+    const total = records.reduce(
+      (sum, item) => sum + (Number(item.gift_count) || 0), 0
+    );
+
+    const gifts = {};
+    const senders = {};
+
+    records.forEach(item => {
+      const giftName = item.gift_name || "不明なギフト";
+      const senderName = item.sender_name || "不明";
+
+      gifts[giftName] = (gifts[giftName] || 0) +
+        (Number(item.gift_count) || 0);
+
+      senders[senderName] = (senders[senderName] || 0) +
+        (Number(item.gift_count) || 0);
+    });
+
+    document.getElementById("gift-total").textContent = total.toLocaleString();
+    document.getElementById("gift-types").textContent = Object.keys(gifts).length;
+    document.getElementById("gift-senders").textContent = Object.keys(senders).length;
+    document.getElementById("gift-records").textContent = records.length.toLocaleString();
+
+    const renderRanking = (data) => {
+      const entries = Object.entries(data)
+        .sort((a, b) => b[1] - a[1]);
+
+      if (!entries.length) {
+        return '<p class="message">まだ記録がありません</p>';
+      }
+
+      return entries.map(([name, count], index) => `
+        <div class="session-item">
+          <span class="session-date">${index + 1}. ${escapeHtml(name)}</span>
+          <strong class="session-duration">${count.toLocaleString()} 個</strong>
+        </div>
+      `).join("");
+    };
+
+    ranking.innerHTML = renderRanking(gifts);
+    senderRanking.innerHTML = renderRanking(senders);
+
+    if (!records.length) {
+      history.innerHTML = '<p class="message">まだギフト記録がありません</p>';
+      return;
+    }
+
+    history.innerHTML = records.slice().reverse().map(item => {
+      const date = item.timestamp
+        ? new Date(item.timestamp).toLocaleString("ja-JP")
+        : "日時不明";
+
+      return `
+        <div class="session-item">
+          <div>
+            <div class="session-date">${escapeHtml(item.gift_name || "不明なギフト")} ×${Number(item.gift_count) || 0}</div>
+            <div class="creator-id">
+              ${escapeHtml(item.sender_name || "不明")}
+              → ${escapeHtml(item.creator_name || item.creator_username || "不明")}
+            </div>
+            <div class="creator-id">${escapeHtml(date)}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+  } catch (error) {
+    console.error("ギフトデータ取得エラー:", error);
+    history.innerHTML = '<p class="message">ギフトデータを読み込めませんでした</p>';
+    ranking.innerHTML = '<p class="message">データを確認できません</p>';
+    senderRanking.innerHTML = '<p class="message">データを確認できません</p>';
+  }
+}
