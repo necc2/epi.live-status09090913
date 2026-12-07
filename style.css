@@ -529,3 +529,40 @@ footer {
 .viewer-session-item.selected {
   background: rgba(38, 151, 232, 0.08);
 }
+
+
+/* ==============================
+   ギフト分析ページ
+============================== */
+
+#gift-open-button {
+  width: 100%;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, #7048a8, #49316f);
+  border-color: #9270c8;
+}
+
+#gift-page .detail-header {
+  background: linear-gradient(135deg, #382653, #151d31);
+  border-color: #76539d;
+}
+
+#gift-page .stat-card strong {
+  color: #d8b8ff;
+}
+
+#gift-page .chart-card {
+  overflow-wrap: anywhere;
+}
+
+#gift-page .session-item {
+  align-items: flex-start;
+}
+
+#gift-page .session-date {
+  overflow-wrap: anywhere;
+}
+
+#gift-page .session-duration {
+  color: #d8b8ff;
+}
