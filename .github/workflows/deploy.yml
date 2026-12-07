@@ -65,9 +65,11 @@ jobs:
       - name: Copy website files
         run: |
           mkdir -p dist
+          mkdir -p dist/gift_logs
           cp index.html style.css app.js dist/
           touch dist/.nojekyll
           cp history.json dist/
+          cp gift_logs/events.jsonl dist/gift_logs/events.jsonl
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
