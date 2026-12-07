@@ -13,6 +13,7 @@ on:
       - "index.html"
       - "style.css"
       - "app.js"
+      - "gift_logs/events.jsonl"
       - ".github/workflows/deploy.yml"
 
 permissions:
