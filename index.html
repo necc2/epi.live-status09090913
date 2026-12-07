@@ -164,7 +164,56 @@
         <p id="history-updated" class="updated"></p>
       </section>
     </section>
+    <!-- ギフト分析ページ -->
+    <section id="gift-page" hidden>
+      <button id="gift-back-button" class="back-button" type="button">
+        ← LIVE一覧に戻る
+      </button>
 
+      <section class="detail-header">
+        <p class="eyebrow">GIFT ANALYTICS</p>
+        <h2>ギフト分析</h2>
+        <p class="detail-username">配信中に贈られたギフトの記録</p>
+      </section>
+
+      <section class="analytics">
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>ギフト総数</span>
+            <strong id="gift-total">-</strong>
+          </article>
+          <article class="stat-card">
+            <span>ギフト種類数</span>
+            <strong id="gift-types">-</strong>
+          </article>
+          <article class="stat-card">
+            <span>贈り主の人数</span>
+            <strong id="gift-senders">-</strong>
+          </article>
+          <article class="stat-card">
+            <span>記録件数</span>
+            <strong id="gift-records">-</strong>
+          </article>
+        </div>
+
+        <article class="chart-card">
+          <h3>ギフト種類別</h3>
+          <div id="gift-ranking"></div>
+        </article>
+
+        <article class="chart-card">
+          <h3>贈り主別</h3>
+          <div id="gift-sender-ranking"></div>
+        </article>
+
+        <article class="chart-card">
+          <h3>ギフト詳細履歴</h3>
+          <div id="gift-history">
+            <p class="message">ギフトデータを読み込んでいます…</p>
+          </div>
+        </article>
+      </section>
+    </section>
     <footer>
       <p>データ取得：GitHub Actions（約5分間隔）</p>
       <p>
