@@ -704,6 +704,7 @@ setInterval(() => {
 
 
 
+
 // ==============================
 // ギフト分析
 // ==============================
@@ -771,6 +772,79 @@ function formatGiftDate(timestamp) {
   });
 }
 
+// 贈り主を識別するキー
+function getGiftSenderId(item) {
+  return String(item.sender_username || item.sender_name || "不明");
+}
+
+// ギフト詳細履歴の共通表示
+function renderGiftHistoryItem(item) {
+  const giftName = translateGiftName(item.gift_name);
+  const count = Number(item.gift_count) || 0;
+  const diamonds = item.gift_total_diamonds;
+
+  const diamondText = diamonds !== null &&
+    diamonds !== undefined
+    ? `合計ダイヤ相当：${Number(diamonds).toLocaleString()}`
+    : "ダイヤ情報なし";
+
+  return `
+    <div class="session-item">
+      <div>
+        <div class="session-date">
+          ${giftEscapeHtml(giftName)} ×${count}
+        </div>
+        <div class="creator-id">
+          ${giftEscapeHtml(item.sender_name || "不明")}
+          → ${giftEscapeHtml(
+            item.creator_name || item.creator_username || "不明"
+          )}
+        </div>
+        <div class="creator-id">
+          ${giftEscapeHtml(diamondText)}
+        </div>
+        <div class="creator-id">
+          ${giftEscapeHtml(formatGiftDate(item.timestamp))}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// 贈り主ごとの詳細履歴を表示
+let selectedGiftSenderId = null;
+
+function renderSenderGiftDetail(records) {
+  const detail = document.getElementById("gift-sender-detail");
+  const title = document.getElementById("gift-sender-detail-title");
+  const list = document.getElementById("gift-sender-detail-list");
+
+  if (!detail || !title || !list || !selectedGiftSenderId) return;
+
+  const senderRecords = records
+    .filter(item => getGiftSenderId(item) === selectedGiftSenderId)
+    .sort((a, b) =>
+      new Date(b.timestamp).getTime() -
+      new Date(a.timestamp).getTime()
+    );
+
+  const senderName =
+    senderRecords[0]?.sender_name ||
+    selectedGiftSenderId;
+
+  title.textContent = `${senderName} のギフト詳細履歴`;
+
+  if (!senderRecords.length) {
+    list.innerHTML =
+      '<p class="message">この日のギフト記録はありません</p>';
+    return;
+  }
+
+  list.innerHTML = senderRecords
+    .map(renderGiftHistoryItem)
+    .join("");
+}
+
 // 分析画面の追加パーツ
 function setupGiftInterface() {
   const analytics = giftPage.querySelector(".analytics");
@@ -816,6 +890,34 @@ function setupGiftInterface() {
     );
   }
 
+  // 贈り主専用履歴画面
+  if (!document.getElementById("gift-sender-detail")) {
+    const senderDetail = document.createElement("section");
+    senderDetail.id = "gift-sender-detail";
+    senderDetail.className = "chart-card";
+    senderDetail.dataset.giftPanel = "sender-detail";
+    senderDetail.hidden = true;
+
+    senderDetail.innerHTML = `
+      <button
+        type="button"
+        id="gift-sender-back"
+        class="gift-sender-back"
+      >
+        ← 贈り主一覧に戻る
+      </button>
+
+      <h3 id="gift-sender-detail-title">
+        贈り主のギフト詳細履歴
+      </h3>
+
+      <div id="gift-sender-detail-list"></div>
+    `;
+
+    document.getElementById("gift-tabs")
+      .insertAdjacentElement("afterend", senderDetail);
+  }
+
   // 各カードをタブに対応させる
   giftRanking.closest(".chart-card").dataset.giftPanel = "ranking";
   giftSenderRanking.closest(".chart-card").dataset.giftPanel = "senders";
@@ -833,11 +935,13 @@ function setupGiftInterface() {
         border-radius: 14px;
         background: var(--card-bg, #182235);
       }
+
       .gift-date-area label {
         display: block;
         margin-bottom: 9px;
         font-weight: bold;
       }
+
       .gift-date-area input {
         display: block;
         width: 100%;
@@ -848,13 +952,15 @@ function setupGiftInterface() {
         border-radius: 9px;
         font-size: 16px;
         margin: 0;
-　　　　}
+      }
+
       .gift-tabs {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 7px;
         margin: 18px 0;
       }
+
       .gift-tabs button {
         padding: 12px 5px;
         border: 1px solid #76539d;
@@ -864,37 +970,109 @@ function setupGiftInterface() {
         font-size: 12px;
         font-weight: bold;
       }
+
       .gift-tabs button.active {
         background: #7048a8;
         border-color: #a98bd2;
         color: white;
       }
+
       .gift-tabs button:focus-visible {
         outline: 2px solid #d8b8ff;
         outline-offset: 2px;
       }
+
+      .gift-sender-name {
+        display: inline-block;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-weight: bold;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .gift-sender-name:focus-visible {
+        outline: 2px solid #d8b8ff;
+        outline-offset: 4px;
+        border-radius: 3px;
+      }
+
+      .gift-sender-back {
+        display: block;
+        width: 100%;
+        margin-bottom: 18px;
+        padding: 12px;
+        border: 1px solid #76539d;
+        border-radius: 10px;
+        background: #202b40;
+        color: inherit;
+        font-size: 14px;
+        font-weight: bold;
+        text-align: left;
+      }
+
+      #gift-sender-detail-title {
+        margin-bottom: 16px;
+      }
     `;
+
     document.head.appendChild(style);
   }
 
-  // 日付変更
-  document.getElementById("gift-date").addEventListener(
-    "change",
-    renderGiftData
-  );
+  // 日付変更イベント（二重登録防止）
+  const dateInput = document.getElementById("gift-date");
 
-  // タブ変更
+  if (dateInput.dataset.bound !== "true") {
+    dateInput.addEventListener("change", renderGiftData);
+    dateInput.dataset.bound = "true";
+  }
+
+  // タブ変更イベント（二重登録防止）
   document.querySelectorAll("[data-gift-tab]").forEach(button => {
+    if (button.dataset.bound === "true") return;
+
     button.addEventListener("click", () => {
       showGiftTab(button.dataset.giftTab);
     });
+
+    button.dataset.bound = "true";
   });
+
+  // 贈り主の名前をタップしたとき
+  if (giftSenderRanking.dataset.bound !== "true") {
+    giftSenderRanking.addEventListener("click", event => {
+      const button = event.target.closest(".gift-sender-name");
+      if (!button) return;
+
+      selectedGiftSenderId = button.dataset.senderId;
+      showGiftSenderDetail();
+    });
+
+    giftSenderRanking.dataset.bound = "true";
+  }
+
+  // 贈り主詳細から一覧へ戻る
+  const backButton = document.getElementById("gift-sender-back");
+
+  if (backButton && backButton.dataset.bound !== "true") {
+    backButton.addEventListener("click", () => {
+      selectedGiftSenderId = null;
+      showGiftTab("senders");
+    });
+
+    backButton.dataset.bound = "true";
+  }
 
   showGiftTab("ranking");
 }
 
 // タブ表示切り替え
 function showGiftTab(tabName) {
+  selectedGiftSenderId = null;
+
   document.querySelectorAll("[data-gift-panel]").forEach(panel => {
     panel.hidden = panel.dataset.giftPanel !== tabName;
   });
@@ -904,6 +1082,27 @@ function showGiftTab(tabName) {
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
   });
+}
+
+// 贈り主専用画面を表示
+function showGiftSenderDetail() {
+  document.querySelectorAll("[data-gift-panel]").forEach(panel => {
+    panel.hidden = panel.dataset.giftPanel !== "sender-detail";
+  });
+
+  document.querySelectorAll("[data-gift-tab]").forEach(button => {
+    const active = button.dataset.giftTab === "senders";
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  const dateInput = document.getElementById("gift-date");
+
+  if (dateInput) {
+    renderGiftData();
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // ギフトデータ
@@ -1017,7 +1216,7 @@ function renderGiftData() {
     const giftName = translateGiftName(originalName);
 
     const senderName = item.sender_name || "不明";
-    const senderId = item.sender_username || senderName;
+    const senderId = getGiftSenderId(item);
 
     const count = Number(item.gift_count) || 0;
     const diamonds = Number(item.gift_total_diamonds) || 0;
@@ -1085,68 +1284,55 @@ function renderGiftData() {
     `).join("");
   }
 
-  // 贈り主別ランキング
-  const senderEntries = Object.values(senders)
-  .sort((a, b) => b.diamonds - a.diamonds);
+  // 贈り主別ランキング（ダイヤ数順）
+  const senderEntries = Object.entries(senders)
+    .sort((a, b) => b[1].diamonds - a[1].diamonds);
 
   if (!senderEntries.length) {
     giftSenderRanking.innerHTML =
       '<p class="message">この日の贈り主はいません</p>';
   } else {
-    giftSenderRanking.innerHTML = senderEntries.map((data, index) => `
-      <div class="session-item">
-        <div>
-          <div class="session-date">
-            ${index + 1}. ${giftEscapeHtml(data.name)}
+    giftSenderRanking.innerHTML = senderEntries.map(
+      ([senderId, data], index) => `
+        <div class="session-item">
+          <div>
+            <div class="session-date">
+              ${index + 1}.
+              <button
+                type="button"
+                class="gift-sender-name"
+                data-sender-id="${giftEscapeHtml(senderId)}"
+              >
+                ${giftEscapeHtml(data.name)}
+              </button>
+            </div>
+            <div class="creator-id">
+              合計ダイヤ相当：${data.diamonds.toLocaleString()}
+            </div>
           </div>
-          <div class="creator-id">
-            合計ダイヤ相当：${data.diamonds.toLocaleString()}
-          </div>
+          <strong class="session-duration">
+            ${data.count.toLocaleString()} 個
+          </strong>
         </div>
-        <strong class="session-duration">
-          ${data.count.toLocaleString()} 個
-        </strong>
-      </div>
-    `).join("");
+      `
+    ).join("");
   }
 
-  // ギフト詳細履歴
+  // 全体のギフト詳細履歴（従来どおり）
   if (!records.length) {
     giftHistory.innerHTML =
       '<p class="message">この日のギフト記録はありません</p>';
-    return;
+  } else {
+    giftHistory.innerHTML = records
+      .slice()
+      .reverse()
+      .map(renderGiftHistoryItem)
+      .join("");
   }
 
-  giftHistory.innerHTML = records.slice().reverse().map(item => {
-    const giftName = translateGiftName(item.gift_name);
-    const count = Number(item.gift_count) || 0;
-    const diamonds = item.gift_total_diamonds;
-    const diamondText = diamonds !== null &&
-      diamonds !== undefined
-      ? `合計ダイヤ相当：${Number(diamonds).toLocaleString()}`
-      : "ダイヤ情報なし";
-
-    return `
-      <div class="session-item">
-        <div>
-          <div class="session-date">
-            ${giftEscapeHtml(giftName)} ×${count}
-          </div>
-          <div class="creator-id">
-            ${giftEscapeHtml(item.sender_name || "不明")}
-            → ${giftEscapeHtml(
-              item.creator_name || item.creator_username || "不明"
-            )}
-          </div>
-          <div class="creator-id">
-            ${giftEscapeHtml(diamondText)}
-          </div>
-          <div class="creator-id">
-            ${giftEscapeHtml(formatGiftDate(item.timestamp))}
-          </div>
-        </div>
-      </div>
-    `;
-  }).join("");
+  // 贈り主を選択中なら、その人の履歴も更新
+  if (selectedGiftSenderId) {
+    renderSenderGiftDetail(records);
+  }
 }
 
