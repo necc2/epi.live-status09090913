@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T12:16:59Z",
+  "updated_at": "2026-12-08T12:19:31Z",
   "creators": {
     "epi.kurusu": {
       "name": "EPI.来栖みお🐾",
@@ -4928,27 +4928,7 @@
     },
     "noconocononco": {
       "name": "EPI.のこのこのんこ🍙⭐️",
-      "active_session": {
-        "started_at": "2026-12-08T12:08:59Z",
-        "viewer_samples": [
-          {
-            "checked_at": "2026-12-08T12:08:59Z",
-            "user_count": 0
-          },
-          {
-            "checked_at": "2026-12-08T12:11:30Z",
-            "user_count": 1
-          },
-          {
-            "checked_at": "2026-12-08T12:14:09Z",
-            "user_count": 0
-          },
-          {
-            "checked_at": "2026-12-08T12:16:46Z",
-            "user_count": 0
-          }
-        ]
-      },
+      "active_session": null,
       "sessions": [
         {
           "started_at": "2026-12-07T23:02:19Z",
@@ -5104,6 +5084,29 @@
             {
               "checked_at": "2026-12-08T11:56:24Z",
               "user_count": 1
+            }
+          ]
+        },
+        {
+          "started_at": "2026-12-08T12:08:59Z",
+          "ended_at": "2026-12-08T12:19:18Z",
+          "duration_seconds": 619,
+          "viewer_samples": [
+            {
+              "checked_at": "2026-12-08T12:08:59Z",
+              "user_count": 0
+            },
+            {
+              "checked_at": "2026-12-08T12:11:30Z",
+              "user_count": 1
+            },
+            {
+              "checked_at": "2026-12-08T12:14:09Z",
+              "user_count": 0
+            },
+            {
+              "checked_at": "2026-12-08T12:16:46Z",
+              "user_count": 0
             }
           ]
         }
@@ -6448,6 +6451,10 @@
           {
             "checked_at": "2026-12-08T12:16:57Z",
             "user_count": 16
+          },
+          {
+            "checked_at": "2026-12-08T12:19:29Z",
+            "user_count": 17
           }
         ]
       },
@@ -6783,6 +6790,10 @@
           {
             "checked_at": "2026-12-08T12:16:59Z",
             "user_count": 17
+          },
+          {
+            "checked_at": "2026-12-08T12:19:31Z",
+            "user_count": 16
           }
         ]
       },
