@@ -839,12 +839,16 @@ function setupGiftInterface() {
         font-weight: bold;
       }
       .gift-date-area input {
+        display: block;
         width: 100%;
+        max-width: 100%;
+        min-width: 0;
         box-sizing: border-box;
-        padding: 12px;
+        padding: 10px;
         border-radius: 9px;
         font-size: 16px;
-      }
+        margin: 0;
+　　　　}
       .gift-tabs {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
