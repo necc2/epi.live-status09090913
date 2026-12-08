@@ -1102,7 +1102,7 @@ function showGiftSenderDetail() {
     renderGiftData();
   }
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.getElementById("gift-sender-detail").scrollIntoView();
 }
 
 // ギフトデータ
