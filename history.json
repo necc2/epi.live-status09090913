@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T22:31:49Z",
+  "updated_at": "2026-12-08T22:36:05Z",
   "creators": {
     "epi.kurusu": {
       "name": "EPI.来栖みお🐾",
@@ -4393,6 +4393,10 @@
           {
             "checked_at": "2026-12-08T22:31:17Z",
             "user_count": 4
+          },
+          {
+            "checked_at": "2026-12-08T22:35:32Z",
+            "user_count": 2
           }
         ]
       },
@@ -6323,7 +6327,15 @@
     },
     "mahiro.n.0408": {
       "name": "EPI.堕天使こあさん(仮)",
-      "active_session": null,
+      "active_session": {
+        "started_at": "2026-12-08T22:35:57Z",
+        "viewer_samples": [
+          {
+            "checked_at": "2026-12-08T22:35:57Z",
+            "user_count": 2
+          }
+        ]
+      },
       "sessions": [
         {
           "started_at": "2026-12-05T15:16:29Z",
