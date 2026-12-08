@@ -531,38 +531,217 @@ footer {
 }
 
 
+
 /* ==============================
    ギフト分析ページ
 ============================== */
 
 #gift-open-button {
   width: 100%;
+  min-height: 52px;
   margin-bottom: 18px;
-  background: linear-gradient(135deg, #7048a8, #49316f);
-  border-color: #9270c8;
+  background: linear-gradient(135deg, #8154bb, #49316f);
+  border: 1px solid #a17acb;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 5px 16px rgba(112, 72, 168, 0.25);
+}
+
+#gift-page {
+  padding-bottom: 30px;
 }
 
 #gift-page .detail-header {
   background: linear-gradient(135deg, #382653, #151d31);
-  border-color: #76539d;
+  border: 1px solid #76539d;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(30, 18, 48, 0.25);
+}
+
+#gift-page .detail-header h2 {
+  color: #f1e5ff;
+}
+
+#gift-page .detail-header .eyebrow {
+  color: #c9a8f4;
+  letter-spacing: 2px;
+}
+
+#gift-page .analytics {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 日付選択 */
+#gift-page .gift-date-area {
+  padding: 16px;
+  border: 1px solid #594575;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #252039, #182235);
+}
+
+#gift-page .gift-date-area label {
+  color: #e8d9ff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#gift-page .gift-date-area input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #76539d;
+  border-radius: 10px;
+  background: #111a2b;
+  color: #fff;
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+/* 集計カード */
+#gift-page .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+#gift-page .stat-card {
+  min-width: 0;
+  padding: 17px 13px;
+  border: 1px solid #514064;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #29223b, #182235);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+#gift-page .stat-card span {
+  color: #c4b4d8;
+  font-size: 12px;
 }
 
 #gift-page .stat-card strong {
-  color: #d8b8ff;
-}
-
-#gift-page .chart-card {
+  display: block;
+  margin-top: 8px;
+  color: #e0c4ff;
+  font-size: 25px;
+  font-weight: 800;
   overflow-wrap: anywhere;
 }
 
+/* タブ */
+#gift-page .gift-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 4px 0;
+}
+
+#gift-page .gift-tabs button {
+  min-height: 48px;
+  padding: 8px 4px;
+  border: 1px solid #594575;
+  border-radius: 11px;
+  background: #20283a;
+  color: #d8c8eb;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+#gift-page .gift-tabs button.active {
+  border-color: #b28bdd;
+  background: linear-gradient(135deg, #8154bb, #49316f);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(112, 72, 168, 0.25);
+}
+
+/* ランキング・履歴カード */
+#gift-page .chart-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #39445b;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #202b40, #172235);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  overflow-wrap: anywhere;
+}
+
+#gift-page .chart-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #e5d2ff;
+  font-size: 16px;
+}
+
+/* 個別の記録 */
 #gift-page .session-item {
+  display: flex;
   align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(180, 155, 210, 0.16);
+}
+
+#gift-page .session-item:last-child {
+  border-bottom: none;
 }
 
 #gift-page .session-date {
+  color: #f0e8fa;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#gift-page .creator-id {
+  margin-top: 5px;
+  color: #aebbd0;
+  font-size: 12px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 #gift-page .session-duration {
+  flex-shrink: 0;
   color: #d8b8ff;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: right;
+}
+
+/* データがない場合 */
+#gift-page .message {
+  padding: 20px 10px;
+  color: #aebbd0;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* 非表示のパネル */
+#gift-page [hidden] {
+  display: none !important;
+}
+
+/* 小さなスマホ画面 */
+@media (max-width: 360px) {
+  #gift-page .stat-card {
+    padding: 14px 10px;
+  }
+
+  #gift-page .stat-card strong {
+    font-size: 21px;
+  }
+
+  #gift-page .gift-tabs button {
+    font-size: 11px;
+  }
+
+  #gift-page .chart-card {
+    padding: 13px;
+  }
 }
