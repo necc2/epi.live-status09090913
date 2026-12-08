@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T09:48:07Z",
+  "updated_at": "2026-12-08T10:01:49Z",
   "creators": {
     "epi.kurusu": {
       "name": "EPI.来栖みお🐾",
@@ -134,6 +134,10 @@
           {
             "checked_at": "2026-12-08T09:47:06Z",
             "user_count": 9
+          },
+          {
+            "checked_at": "2026-12-08T10:00:48Z",
+            "user_count": 5
           }
         ]
       },
@@ -644,7 +648,15 @@
     },
     "epi.mona": {
       "name": "EPI.もなさん(仮)",
-      "active_session": null,
+      "active_session": {
+        "started_at": "2026-12-08T10:00:50Z",
+        "viewer_samples": [
+          {
+            "checked_at": "2026-12-08T10:00:50Z",
+            "user_count": 6
+          }
+        ]
+      },
       "sessions": [
         {
           "started_at": "2026-12-05T15:10:55Z",
@@ -961,7 +973,15 @@
     },
     "yukichan_816": {
       "name": "EPI.ゆうきさん(仮)",
-      "active_session": null,
+      "active_session": {
+        "started_at": "2026-12-08T10:00:53Z",
+        "viewer_samples": [
+          {
+            "checked_at": "2026-12-08T10:00:53Z",
+            "user_count": 8
+          }
+        ]
+      },
       "sessions": [
         {
           "started_at": "2026-12-05T12:15:49Z",
@@ -2197,7 +2217,15 @@
     },
     "n.rise0": {
       "name": "EPI.Riseさん(仮)",
-      "active_session": null,
+      "active_session": {
+        "started_at": "2026-12-08T10:01:03Z",
+        "viewer_samples": [
+          {
+            "checked_at": "2026-12-08T10:01:03Z",
+            "user_count": 6
+          }
+        ]
+      },
       "sessions": []
     },
     "epi.erin": {
@@ -5011,6 +5039,10 @@
           {
             "checked_at": "2026-12-08T09:47:58Z",
             "user_count": 5
+          },
+          {
+            "checked_at": "2026-12-08T10:01:41Z",
+            "user_count": 8
           }
         ]
       },
