@@ -1083,7 +1083,7 @@ function renderGiftData() {
 
   // 贈り主別ランキング
   const senderEntries = Object.values(senders)
-    .sort((a, b) => b.count - a.count);
+  .sort((a, b) => b.diamonds - a.diamonds);
 
   if (!senderEntries.length) {
     giftSenderRanking.innerHTML =
