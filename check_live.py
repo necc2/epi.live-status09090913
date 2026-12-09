@@ -33,6 +33,10 @@ def now_utc():
     )
 
 
+def valid_username(value):
+    return bool(re.fullmatch(r"[A-Za-z0-9._]+", value))
+
+
 def load_creators():
     data = json.loads(
         CREATORS_FILE.read_text(encoding="utf-8")
@@ -47,7 +51,8 @@ def load_creators():
         raise ValueError("登録数は最大50人です")
 
     cleaned = []
-    seen = set()
+    seen_usernames = set()
+    seen_member_ids = set()
 
     for item in entries:
         if not isinstance(item, dict):
@@ -61,21 +66,53 @@ def load_creators():
             item.get("name") or username
         ).strip()
 
-        if not username or not re.fullmatch(
-            r"[A-Za-z0-9._]+", username
-        ):
+        member_id = str(
+            item.get("member_id", "")
+        ).strip()
+
+        if not member_id:
+            raise ValueError(
+                f"固定IDがありません: @{username}"
+            )
+
+        if member_id in seen_member_ids:
+            raise ValueError(
+                f"固定IDが重複しています: {member_id}"
+            )
+
+        if not username or not valid_username(username):
             log.warning("不正なTikTok ID: %r", username)
             continue
 
-        if username.lower() in seen:
+        if username.lower() in seen_usernames:
             log.warning("重複ID: %s", username)
             continue
 
-        seen.add(username.lower())
+        previous = item.get("previous_usernames", [])
+
+        if not isinstance(previous, list):
+            raise ValueError(
+                f"previous_usernamesの形式が不正です: {member_id}"
+            )
+
+        previous_usernames = []
+        for old in previous:
+            old = str(old).strip().lstrip("@")
+            if old and valid_username(old):
+                if old.lower() != username.lower():
+                    if old.lower() not in [
+                        x.lower() for x in previous_usernames
+                    ]:
+                        previous_usernames.append(old)
+
+        seen_usernames.add(username.lower())
+        seen_member_ids.add(member_id)
 
         cleaned.append({
+            "member_id": member_id,
             "name": name or username,
-            "username": username
+            "username": username,
+            "previous_usernames": previous_usernames
         })
 
     return cleaned
@@ -104,6 +141,104 @@ def load_history():
         )
 
 
+def merge_records(records, creator):
+    merged = {
+        "member_id": creator["member_id"],
+        "name": creator["name"],
+        "active_session": None,
+        "sessions": []
+    }
+
+    sessions = []
+    active_sessions = []
+
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+
+        sessions.extend(record.get("sessions", []))
+
+        active = record.get("active_session")
+        if isinstance(active, dict):
+            active_sessions.append(active)
+
+    # 同じ配信記録の重複を防ぐ
+    unique_sessions = {}
+    for session in sessions:
+        if not isinstance(session, dict):
+            continue
+
+        key = (
+            session.get("started_at"),
+            session.get("ended_at")
+        )
+        unique_sessions[key] = session
+
+    merged["sessions"] = sorted(
+        unique_sessions.values(),
+        key=lambda x: x.get("started_at", "")
+    )
+
+    # 複数の旧記録に配信中データがある場合は、
+    # 開始時刻が最も新しいものを引き継ぐ
+    if active_sessions:
+        merged["active_session"] = max(
+            active_sessions,
+            key=lambda x: x.get("started_at", "")
+        )
+
+    return merged
+
+
+def migrate_history(history, creators):
+    old_records = history["creators"]
+    new_records = dict(old_records)
+
+    for creator in creators:
+        member_id = creator["member_id"]
+
+        aliases = [
+            creator["username"],
+            *creator["previous_usernames"]
+        ]
+
+        matching_keys = []
+
+        if member_id in new_records:
+            matching_keys.append(member_id)
+
+        for key in list(new_records.keys()):
+            if key == member_id:
+                continue
+
+            if key.lower() in {
+                alias.lower() for alias in aliases
+            }:
+                matching_keys.append(key)
+
+        records_to_merge = [
+            new_records[key]
+            for key in matching_keys
+            if isinstance(new_records.get(key), dict)
+        ]
+
+        merged = merge_records(records_to_merge, creator)
+
+        for key in matching_keys:
+            new_records.pop(key, None)
+
+        new_records[member_id] = merged
+
+        log.info(
+            "履歴を固定IDに統合: %s (%s)",
+            member_id,
+            creator["username"]
+        )
+
+    history["creators"] = new_records
+    return history
+
+
 def save_history(history):
     history["updated_at"] = now_utc()
 
@@ -121,18 +256,27 @@ def save_history(history):
     temp_file.replace(HISTORY_FILE)
 
 
-def update_history(history, creator, status, checked_at, viewer_count=None):
+def update_history(
+    history,
+    creator,
+    status,
+    checked_at,
+    viewer_count=None
+):
+    member_id = creator["member_id"]
     username = creator["username"]
 
     record = history["creators"].setdefault(
-        username,
+        member_id,
         {
+            "member_id": member_id,
             "name": creator["name"],
             "active_session": None,
             "sessions": []
         }
     )
 
+    record["member_id"] = member_id
     record["name"] = creator["name"]
 
     if status == "LIVE":
@@ -240,6 +384,9 @@ async def main():
     entries = load_creators()
     history = load_history()
 
+    # 旧TikTok IDの履歴を固定IDに統合
+    history = migrate_history(history, entries)
+
     results = []
 
     client = (
@@ -273,9 +420,10 @@ async def main():
         )
 
         log.info(
-            "%s @%s",
+            "%s @%s (%s)",
             status,
-            creator["username"]
+            creator["username"],
+            creator["member_id"]
         )
 
         if index < len(entries) - 1:
