@@ -585,7 +585,7 @@ function renderAnalytics() {
     }).join("");
   }
 
-  const record = historyData.creators?.[selectedCreator.username];
+  const record = getCreatorHistoryRecord(selectedCreator);
 
   const updated = historyData.updated_at
     ? new Date(historyData.updated_at).toLocaleString("ja-JP")
