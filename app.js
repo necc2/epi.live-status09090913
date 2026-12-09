@@ -642,8 +642,10 @@ async function loadData(showMessage = true) {
 
     if (selectedCreator) {
       const latestCreator = creators.find(
-        c => c.username === selectedCreator.username
-      );
+  c => c.member_id && c.member_id === selectedCreator.member_id
+) || creators.find(
+  c => c.username === selectedCreator.username
+);
 
       if (latestCreator) {
         selectedCreator = latestCreator;
