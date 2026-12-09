@@ -631,6 +631,11 @@ async function loadData(showMessage = true) {
     creators = data.creators;
     historyData = history;
 
+    // メンバー一覧の読み込み後にギフト履歴も再照合
+if (Array.isArray(allGiftRecords) && allGiftRecords.length) {
+  allGiftRecords = allGiftRecords.map(normalizeGiftRecord);
+}
+
     const generatedAt = data.generated_at
       ? new Date(data.generated_at).toLocaleString("ja-JP")
       : "不明";
