@@ -37,6 +37,32 @@ function profileUrl(username) {
   return "https://www.tiktok.com/@" + encodeURIComponent(clean);
 }
 
+function getCreatorHistoryRecord(creator) {
+  if (!creator) return null;
+
+  const records = historyData.creators || {};
+
+  // 新しい固定ID形式を優先
+  if (creator.member_id && records[creator.member_id]) {
+    return records[creator.member_id];
+  }
+
+  // 旧形式の履歴にも対応
+  const usernames = [
+    creator.username,
+    ...(creator.previous_usernames || [])
+  ];
+
+  for (const username of usernames) {
+    if (username && records[username]) {
+      return records[username];
+    }
+  }
+
+  return null;
+}
+
+
 function formatDuration(seconds) {
   seconds = Math.max(0, Math.floor(Number(seconds) || 0));
 
