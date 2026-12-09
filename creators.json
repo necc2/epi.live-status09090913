@@ -1,132 +1,197 @@
+
 {
   "creators": [
     {
+      "member_id": "EPI001",
       "name": "EPI.来栖みお🐾",
-      "username": "epi.kurusu"
+      "username": "epi.kurusu",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI002",
       "name": "EPI.Dahlia🪐🩰",
-      "username": "dahlia35230"
+      "username": "dahlia35230",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI003",
       "name": "EPI.鈴猫🐈‍⬛💙🔔",
-      "username": "suzu_ne6"
+      "username": "suzu_ne6",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI004",
       "name": "EPI.もなさん(仮)",
-      "username": "epi.mona"
+      "username": "epi.mona",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI005",
       "name": "EPI.ゆうきさん(仮)",
-      "username": "yukichan_816"
+      "username": "yukichan_816",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI006",
       "name": "EPI.らむ🏹💘",
-      "username": "epi.ramu"
+      "username": "epi.ramu",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI007",
       "name": "EPI.Momo🦋🎮💎",
-      "username": "epi..momo"
+      "username": "epi..momo",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI008",
       "name": "EPI.菜月さん(仮)",
-      "username": "natsukiotowa"
+      "username": "natsukiotowa",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI009",
       "name": "EPI.むあさん(仮)",
-      "username": "mua_bear_0710"
+      "username": "mua_bear_0710",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI010",
       "name": "EPI.Riseさん(仮)",
-      "username": "n.rise0"
+      "username": "n.rise0",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI011",
       "name": "EPI.香守 笑凛🪻🦋🎶",
-      "username": "epi.erin"
+      "username": "epi.erin",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI012",
       "name": "EPI.るぅあ🫖🧁",
-      "username": "epi1673"
+      "username": "epi1673",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI013",
       "name": "EPI.ほたる",
-      "username": "hotarudayooo"
+      "username": "hotarudayooo",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI014",
       "name": "🩷EPI.ちゆ🩵",
-      "username": "chu_c4t"
+      "username": "chu_c4t",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI015",
       "name": "EPI.かのん🫧🔫",
-      "username": "s2_utauta"
+      "username": "s2_utauta",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI016",
       "name": "EPI.あんりぃさん(仮)",
-      "username": "epi00436"
+      "username": "epi00436",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI017",
       "name": "EPI.なーたでさん(仮)",
-      "username": "apap7128"
+      "username": "apap7128",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI018",
       "name": "EPI.とおんせん(仮)",
-      "username": "shirosaki_toon2"
+      "username": "shirosaki_toon2",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI019",
       "name": "EPI. あかもりちゃん🍎🌳",
-      "username": "akamoringo"
+      "username": "akamoringo",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI020",
       "name": "EPI.月音🌙.*",
-      "username": "tokichan80"
+      "username": "tokichan80",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI021",
       "name": "EPI.くれの🪑🤍",
-      "username": "epi35016"
+      "username": "epi35016",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI022",
       "name": "EPI.うたね🦥🎤",
-      "username": "shion8033"
+      "username": "shion8033",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI023",
       "name": "EPI.あまや🐸🥼",
-      "username": "amaya.hasunose"
+      "username": "amaya.hasunose",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI024",
       "name": "EPI.ぴぴぴさん(仮)",
-      "username": "pino3jo"
+      "username": "pino3jo",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI025",
       "name": "EPI.瀬戸🐼🎤",
-      "username": "li_kirih"
+      "username": "li_kirih",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI026",
       "name": "EPI.のこのこのんこ🍙⭐️",
-      "username": "noconocononco"
+      "username": "noconocononco",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI027",
       "name": "EPI.なぎさん(仮)",
-      "username": "osaka0105n"
+      "username": "osaka0105n",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI028",
       "name": "｡❀ EPI.堕天使こあ ⋆🌙·̩͙⋆",
-      "username": "mahiro.n.0408"
+      "username": "mahiro.n.0408",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI029",
       "name": "EPI.莉音",
-      "username": "rion_728"
+      "username": "rion_728",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI030",
       "name": "EPI.Pengin🐧",
-      "username": "yakuruto7002"
+      "username": "yakuruto7002",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI031",
       "name": "EPILOGUE -1.0",
-      "username": "epilogue.1.0"
+      "username": "epilogue.1.0",
+      "previous_usernames": []
     },
     {
+      "member_id": "EPI032",
       "name": "Page.1",
-      "username": "page.1843"
+      "username": "page.1843",
+      "previous_usernames": []
     }
   ]
 }
