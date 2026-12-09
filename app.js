@@ -805,6 +805,39 @@ function getGiftSenderId(item) {
   return String(item.sender_username || item.sender_name || "不明");
 }
 
+// ギフト記録を固定メンバーIDに対応させる
+function normalizeGiftRecord(item) {
+  let creator = creators.find(
+    c => c.member_id &&
+      c.member_id === item.creator_member_id
+  );
+
+  if (!creator) {
+    const username = String(item.creator_username || "")
+      .replace(/^@/, "")
+      .toLowerCase();
+
+    creator = creators.find(c => {
+      const aliases = [
+        c.username,
+        ...(c.previous_usernames || [])
+      ];
+
+      return aliases.some(alias =>
+        String(alias || "").replace(/^@/, "").toLowerCase() === username
+      );
+    });
+  }
+
+  if (!creator) return item;
+
+  return {
+    ...item,
+    creator_member_id: creator.member_id,
+    creator_name: creator.name
+  };
+}
+
 // ギフト詳細履歴の共通表示
 function renderGiftHistoryItem(item) {
   const giftName = translateGiftName(item.gift_name);
