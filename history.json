@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T04:36:32Z",
+  "updated_at": "2026-12-09T04:41:45Z",
   "creators": {
     "epi.kurusu": {
       "name": "EPI.来栖みお🐾",
@@ -5913,7 +5913,15 @@
     },
     "amaya.hasunose": {
       "name": "EPI.あまや🐸🥼",
-      "active_session": null,
+      "active_session": {
+        "started_at": "2026-12-09T04:41:27Z",
+        "viewer_samples": [
+          {
+            "checked_at": "2026-12-09T04:41:27Z",
+            "user_count": 1
+          }
+        ]
+      },
       "sessions": [
         {
           "started_at": "2026-12-05T15:21:25Z",
