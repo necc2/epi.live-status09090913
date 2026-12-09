@@ -1207,7 +1207,7 @@ async function loadGiftData() {
 
     const text = await response.text();
 
-    allGiftRecords = text
+        allGiftRecords = text
       .split(/\r?\n/)
       .filter(line => line.trim())
       .map(line => {
@@ -1217,7 +1217,8 @@ async function loadGiftData() {
           return null;
         }
       })
-      .filter(item => item && typeof item === "object");
+      .filter(item => item && typeof item === "object")
+      .map(normalizeGiftRecord);
 
     renderGiftData();
 
