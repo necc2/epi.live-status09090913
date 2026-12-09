@@ -214,9 +214,9 @@ function showDetailPage(username) {
 function getFilteredSessions() {
   if (!selectedCreator) return [];
 
-  const record = historyData.creators?.[selectedCreator.username];
+  const record = getCreatorHistoryRecord(selectedCreator);
 
-  if (!record || !Array.isArray(record.sessions)) return [];
+　if (!record || !Array.isArray(record.sessions)) return [];
 
   const now = Date.now();
 
