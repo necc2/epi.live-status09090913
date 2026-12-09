@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T04:26:35Z",
+  "updated_at": "2026-12-09T04:31:49Z",
   "creators": {
     "epi.kurusu": {
       "name": "EPI.来栖みお🐾",
@@ -4549,71 +4549,7 @@
     },
     "epi00436": {
       "name": "EPI.あんりぃさん(仮)",
-      "active_session": {
-        "started_at": "2026-12-09T03:26:10Z",
-        "viewer_samples": [
-          {
-            "checked_at": "2026-12-09T03:26:10Z",
-            "user_count": 1
-          },
-          {
-            "checked_at": "2026-12-09T03:28:49Z",
-            "user_count": 4
-          },
-          {
-            "checked_at": "2026-12-09T03:36:10Z",
-            "user_count": 3
-          },
-          {
-            "checked_at": "2026-12-09T03:39:56Z",
-            "user_count": 1
-          },
-          {
-            "checked_at": "2026-12-09T03:46:08Z",
-            "user_count": 2
-          },
-          {
-            "checked_at": "2026-12-09T03:48:40Z",
-            "user_count": 4
-          },
-          {
-            "checked_at": "2026-12-09T03:51:14Z",
-            "user_count": 3
-          },
-          {
-            "checked_at": "2026-12-09T03:55:44Z",
-            "user_count": 3
-          },
-          {
-            "checked_at": "2026-12-09T03:59:42Z",
-            "user_count": 2
-          },
-          {
-            "checked_at": "2026-12-09T04:02:17Z",
-            "user_count": 3
-          },
-          {
-            "checked_at": "2026-12-09T04:06:05Z",
-            "user_count": 2
-          },
-          {
-            "checked_at": "2026-12-09T04:11:19Z",
-            "user_count": 2
-          },
-          {
-            "checked_at": "2026-12-09T04:16:08Z",
-            "user_count": 3
-          },
-          {
-            "checked_at": "2026-12-09T04:21:16Z",
-            "user_count": 3
-          },
-          {
-            "checked_at": "2026-12-09T04:26:03Z",
-            "user_count": 2
-          }
-        ]
-      },
+      "active_session": null,
       "sessions": [
         {
           "started_at": "2026-12-05T08:51:39Z",
@@ -4952,6 +4888,73 @@
             {
               "checked_at": "2026-12-08T22:56:05Z",
               "user_count": 1
+            }
+          ]
+        },
+        {
+          "started_at": "2026-12-09T03:26:10Z",
+          "ended_at": "2026-12-09T04:31:17Z",
+          "duration_seconds": 3907,
+          "viewer_samples": [
+            {
+              "checked_at": "2026-12-09T03:26:10Z",
+              "user_count": 1
+            },
+            {
+              "checked_at": "2026-12-09T03:28:49Z",
+              "user_count": 4
+            },
+            {
+              "checked_at": "2026-12-09T03:36:10Z",
+              "user_count": 3
+            },
+            {
+              "checked_at": "2026-12-09T03:39:56Z",
+              "user_count": 1
+            },
+            {
+              "checked_at": "2026-12-09T03:46:08Z",
+              "user_count": 2
+            },
+            {
+              "checked_at": "2026-12-09T03:48:40Z",
+              "user_count": 4
+            },
+            {
+              "checked_at": "2026-12-09T03:51:14Z",
+              "user_count": 3
+            },
+            {
+              "checked_at": "2026-12-09T03:55:44Z",
+              "user_count": 3
+            },
+            {
+              "checked_at": "2026-12-09T03:59:42Z",
+              "user_count": 2
+            },
+            {
+              "checked_at": "2026-12-09T04:02:17Z",
+              "user_count": 3
+            },
+            {
+              "checked_at": "2026-12-09T04:06:05Z",
+              "user_count": 2
+            },
+            {
+              "checked_at": "2026-12-09T04:11:19Z",
+              "user_count": 2
+            },
+            {
+              "checked_at": "2026-12-09T04:16:08Z",
+              "user_count": 3
+            },
+            {
+              "checked_at": "2026-12-09T04:21:16Z",
+              "user_count": 3
+            },
+            {
+              "checked_at": "2026-12-09T04:26:03Z",
+              "user_count": 2
             }
           ]
         }
