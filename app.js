@@ -1305,6 +1305,39 @@ const day = selectedDate.replace(/-/g, "");
     // 旧履歴と新履歴を並行取得
     const legacyRecords = await fetchLegacyRecords();
 
+        // creators.json から member_id を取得
+    const configResponse = await fetch(
+      `./creators.json?t=${Date.now()}`,
+      { cache: "no-store" }
+    );
+
+    if (!configResponse.ok) {
+      throw new Error(`creators.json HTTP ${configResponse.status}`);
+    }
+
+    const configData = await configResponse.json();
+
+    if (!Array.isArray(configData.creators)) {
+      throw new Error("creators.json の形式が正しくありません");
+    }
+
+    // status.json のメンバー情報に member_id を補完
+    creators = creators.map(creator => {
+      const configCreator = configData.creators.find(item =>
+        item.username === creator.username ||
+        (Array.isArray(item.previous_usernames) &&
+          item.previous_usernames.includes(creator.username))
+      );
+
+      return {
+        ...creator,
+        member_id: creator.member_id || configCreator?.member_id,
+        previous_usernames:
+          creator.previous_usernames || configCreator?.previous_usernames || []
+      };
+    });
+
+    // メンバー別のギフト履歴を並行取得
     const memberResults = await Promise.all(
       creators.map(fetchMemberRecords)
     );
