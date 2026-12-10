@@ -1195,39 +1195,136 @@ document.getElementById("gift-back-button").addEventListener("click", () => {
   window.scrollTo(0, 0);
 });
 
-// GitHubからギフトデータを読み込む
+
+// GitHubから旧形式・新形式のギフトデータを読み込む
 async function loadGiftData() {
+  const requestId = (loadGiftData.requestId || 0) + 1;
+  loadGiftData.requestId = requestId;
+
   giftHistory.innerHTML =
     '<p class="message">ギフトデータを読み込んでいます…</p>';
 
   try {
-    const response = await fetch(
-      `${GIFT_URL}?t=${Date.now()}`,
-      { cache: "no-store" }
-    );
+    const dateInput = document.getElementById("gift-date");
+    const selectedDate = dateInput?.value;
 
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+    if (!selectedDate) {
+      throw new Error("日付が選択されていません");
     }
 
-    const text = await response.text();
+    const day = selectedDate.replace(/-/g, "");
 
-        allGiftRecords = text
-      .split(/\r?\n/)
-      .filter(line => line.trim())
-      .map(line => {
-        try {
-          return JSON.parse(line);
-        } catch {
-          return null;
+    // JSONLを読み込んでJSON配列にする
+    function parseJsonl(text) {
+      return text
+        .split(/\r?\n/)
+        .filter(line => line.trim())
+        .map(line => {
+          try {
+            return JSON.parse(line);
+          } catch (error) {
+            console.warn("不正なギフト履歴をスキップ:", error);
+            return null;
+          }
+        })
+        .filter(item => item && typeof item === "object");
+    }
+
+    // 旧形式の履歴を読み込む
+    async function fetchLegacyRecords() {
+      const response = await fetch(
+        `${GIFT_URL}?t=${Date.now()}`,
+        { cache: "no-store" }
+      );
+
+      if (response.status === 404) {
+        return [];
+      }
+
+      if (!response.ok) {
+        throw new Error(`旧履歴 HTTP ${response.status}`);
+      }
+
+      return parseJsonl(await response.text());
+    }
+
+    // 新形式の日付・メンバー別履歴を読み込む
+    async function fetchMemberRecords(creator) {
+      if (!creator.member_id) {
+        console.warn(
+          "member_id がないためスキップ:",
+          creator.username
+        );
+        return [];
+      }
+
+      const url =
+        `./gift_logs/${day}/${encodeURIComponent(creator.member_id)}.jsonl?t=${Date.now()}`;
+
+      const response = await fetch(url, {
+        cache: "no-store"
+      });
+
+      // その日にギフトがなかったメンバー
+      if (response.status === 404) {
+        return [];
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          `${creator.member_id} HTTP ${response.status}`
+        );
+      }
+
+      return parseJsonl(await response.text());
+    }
+
+    // 旧履歴と新履歴を並行取得
+    const legacyRecords = await fetchLegacyRecords();
+
+    const memberResults = await Promise.all(
+      creators.map(fetchMemberRecords)
+    );
+
+    if (requestId !== loadGiftData.requestId) {
+      return;
+    }
+
+    const newRecords = memberResults.flat();
+
+    // record_id がある記録は重複を除外
+    const combined = [];
+    const seenIds = new Set();
+
+    for (const item of [...legacyRecords, ...newRecords]) {
+      const id = item.record_id;
+
+      if (id) {
+        if (seenIds.has(id)) {
+          continue;
         }
-      })
-      .filter(item => item && typeof item === "object")
-      .map(normalizeGiftRecord);
+        seenIds.add(id);
+      }
+
+      combined.push(item);
+    }
+
+    allGiftRecords = combined.map(normalizeGiftRecord);
 
     renderGiftData();
 
+    console.log(
+      "ギフト履歴読み込み完了:",
+      "旧形式", legacyRecords.length,
+      "新形式", newRecords.length,
+      "合計", allGiftRecords.length
+    );
+
   } catch (error) {
+    if (requestId !== loadGiftData.requestId) {
+      return;
+    }
+
     console.error("ギフトデータ取得エラー:", error);
 
     giftHistory.innerHTML =
@@ -1240,6 +1337,7 @@ async function loadGiftData() {
       '<p class="message">データを確認できません</p>';
   }
 }
+
 
 // 選択した日付のデータを集計
 function renderGiftData() {
