@@ -1303,8 +1303,28 @@ const day = selectedDate.replace(/-/g, "");
       return parseJsonl(await response.text());
     }
 
-    // 旧履歴と新履歴を並行取得
-    const legacyRecords = await fetchLegacyRecords();
+    // 旧履歴を読み込む
+const legacyRecords = await fetchLegacyRecords();
+
+// ダウンロード済みバックアップ履歴を読み込む
+async function fetchBackupRecords() {
+  const response = await fetch(
+    `${GIFT_BACKUP_URL}?t=${Date.now()}`,
+    { cache: "no-store" }
+  );
+
+  if (response.status === 404) {
+    return [];
+  }
+
+  if (!response.ok) {
+    throw new Error(`バックアップ履歴 HTTP ${response.status}`);
+  }
+
+  return parseJsonl(await response.text());
+}
+
+const backupRecords = await fetchBackupRecords();
 
         // creators.json から member_id を取得
     const configResponse = await fetch(
