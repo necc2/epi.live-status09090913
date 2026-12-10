@@ -78,7 +78,17 @@ jobs:
 
           # ギフト履歴を旧形式・新形式ともに公開
           if [ -d gift_logs ]; then
-            cp -R gift_logs/. dist/gift_logs/
+                      # 日付別ギフト履歴だけを公開
+          for dir in gift_logs/????????; do
+            if [ -d "$dir" ]; then
+              cp -R "$dir" dist/gift_logs/
+            fi
+          done
+
+          # 旧形式の履歴
+          if [ -f gift_logs/events.jsonl ]; then
+            cp gift_logs/events.jsonl dist/gift_logs/
+          fi
           fi
 
           # ギフト名一覧
