@@ -1208,11 +1208,34 @@ async function loadGiftData() {
     const dateInput = document.getElementById("gift-date");
     const selectedDate = dateInput?.value;
 
-    if (!selectedDate) {
-      throw new Error("日付が選択されていません");
-    }
+    
+if (!selectedDate) {
+  throw new Error("日付が選択されていません");
+}
 
-    const day = selectedDate.replace(/-/g, "");
+// メンバー一覧がまだ読み込まれていない場合は取得する
+if (!Array.isArray(creators) || creators.length === 0) {
+  const statusResponse = await fetch(
+    `${STATUS_URL}?t=${Date.now()}`,
+    { cache: "no-store" }
+  );
+
+  if (!statusResponse.ok) {
+    throw new Error(`メンバー一覧 HTTP ${statusResponse.status}`);
+  }
+
+  const statusData = await statusResponse.json();
+
+  if (!Array.isArray(statusData.creators) ||
+      statusData.creators.length === 0) {
+    throw new Error("メンバー一覧が空です");
+  }
+
+  creators = statusData.creators;
+}
+
+const day = selectedDate.replace(/-/g, "");
+
 
     // JSONLを読み込んでJSON配列にする
     function parseJsonl(text) {
