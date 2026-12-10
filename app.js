@@ -1393,6 +1393,7 @@ const backupRecords = await fetchBackupRecords();
     console.log(
       "ギフト履歴読み込み完了:",
       "旧形式", legacyRecords.length,
+      "バックアップ", backupRecords.length,
       "新形式", newRecords.length,
       "合計", allGiftRecords.length
     );
