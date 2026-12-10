@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T05:24:40Z",
+  "updated_at": "2026-12-10T05:27:23Z",
   "creators": {
     "EPI001": {
       "member_id": "EPI001",
@@ -3839,27 +3839,7 @@
     "EPI008": {
       "member_id": "EPI008",
       "name": "EPI.菜月さん(仮)",
-      "active_session": {
-        "started_at": "2026-12-10T05:15:52Z",
-        "viewer_samples": [
-          {
-            "checked_at": "2026-12-10T05:15:52Z",
-            "user_count": 0
-          },
-          {
-            "checked_at": "2026-12-10T05:18:24Z",
-            "user_count": 4
-          },
-          {
-            "checked_at": "2026-12-10T05:20:53Z",
-            "user_count": 3
-          },
-          {
-            "checked_at": "2026-12-10T05:23:51Z",
-            "user_count": 6
-          }
-        ]
-      },
+      "active_session": null,
       "sessions": [
         {
           "started_at": "2026-12-05T15:50:54Z",
@@ -4460,6 +4440,29 @@
             {
               "checked_at": "2026-12-09T07:09:54Z",
               "user_count": 7
+            }
+          ]
+        },
+        {
+          "started_at": "2026-12-10T05:15:52Z",
+          "ended_at": "2026-12-10T05:26:33Z",
+          "duration_seconds": 641,
+          "viewer_samples": [
+            {
+              "checked_at": "2026-12-10T05:15:52Z",
+              "user_count": 0
+            },
+            {
+              "checked_at": "2026-12-10T05:18:24Z",
+              "user_count": 4
+            },
+            {
+              "checked_at": "2026-12-10T05:20:53Z",
+              "user_count": 3
+            },
+            {
+              "checked_at": "2026-12-10T05:23:51Z",
+              "user_count": 6
             }
           ]
         }
@@ -7861,6 +7864,10 @@
           {
             "checked_at": "2026-12-10T05:24:20Z",
             "user_count": 1
+          },
+          {
+            "checked_at": "2026-12-10T05:27:02Z",
+            "user_count": 4
           }
         ]
       },
@@ -9580,6 +9587,10 @@
           },
           {
             "checked_at": "2026-12-10T05:24:32Z",
+            "user_count": 3
+          },
+          {
+            "checked_at": "2026-12-10T05:27:15Z",
             "user_count": 3
           }
         ]
