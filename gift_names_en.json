@@ -815,7 +815,13 @@
     "Flip a Tarot": "",
     "Embrace Destiny": "",
     "Let Fate Speak": "",
-    "Misty Maniac": ""
+    "Misty Maniac": "",
+    "Illumination": "",
+    "Decoration Station": "",
+    "Gift Exchange cat": "",
+    "Snow Rabbit": "",
+    "Rising Dragon": "",
+    "Winter": ""
   },
   "_note": "This file will be populated from the TikTok gift catalog by the monitor. Leave unknown Japanese translations as empty strings."
 }
