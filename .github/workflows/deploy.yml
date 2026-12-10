@@ -14,12 +14,13 @@ on:
       - "index.html"
       - "style.css"
       - "app.js"
+      - "history.json"
       - "gift_names_en.json"
       - "gift_logs/**"
       - ".github/workflows/deploy.yml"
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -31,9 +32,11 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -50,53 +53,58 @@ jobs:
       - name: Check TikTok LIVE status
         run: python check_live.py
 
-      
-      
-      - name: Save streaming history
-        run: |
-          echo "Streaming history save is temporarily skipped."
-      
-            
-
-
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
-
-
-
       - name: Copy website files
         run: |
           mkdir -p dist
           mkdir -p dist/gift_logs
+
           cp index.html style.css app.js dist/
+          cp creators.json dist/
           touch dist/.nojekyll
-          cp history.json dist/
 
-          # ギフト履歴を旧形式・新形式ともに公開
+          # 配信状況データ
+          if [ -f status.json ]; then
+            cp status.json dist/status.json
+          fi
+
+          if [ ! -f dist/status.json ]; then
+            echo "ERROR: status.json が見つかりません"
+            exit 1
+          fi
+
+          # 配信分析履歴
+          if [ -f history.json ]; then
+            cp history.json dist/
+          fi
+
+          # ギフト履歴
           if [ -d gift_logs ]; then
-                      # 日付別ギフト履歴だけを公開
-          for dir in gift_logs/????????; do
-            if [ -d "$dir" ]; then
-              cp -R "$dir" dist/gift_logs/
+
+            # 日付別・メンバー別履歴
+            for dir in gift_logs/????????; do
+              if [ -d "$dir" ]; then
+                cp -R "$dir" dist/gift_logs/
+              fi
+            done
+
+            # 旧形式の履歴
+            if [ -f gift_logs/events.jsonl ]; then
+              cp gift_logs/events.jsonl dist/gift_logs/
             fi
-          done
 
-          # 旧形式の履歴
-          if [ -f gift_logs/events.jsonl ]; then
-            cp gift_logs/events.jsonl dist/gift_logs/
-          fi
-
-          # 過去ログのバックアップ
-          if [ -f gift_logs/events_backup_20261210.jsonl ]; then
-            cp gift_logs/events_backup_20261210.jsonl dist/gift_logs/
-          fi
+            # 過去ログのバックアップ
+            if [ -f gift_logs/events_backup_20261210.jsonl ]; then
+              cp gift_logs/events_backup_20261210.jsonl dist/gift_logs/
+            fi
           fi
 
           # ギフト名一覧
           if [ -f gift_names_en.json ]; then
             cp gift_names_en.json dist/
           fi
+
+          echo "公開ファイル一覧"
+          find dist -maxdepth 3 -type f
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -105,9 +113,6 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-          
-      - name: Wait for artifact listing
-        run: sleep 60
 
       - name: Deploy to GitHub Pages
         id: deployment
