@@ -52,6 +52,7 @@ jobs:
 
       
       
+      
       - name: Save streaming history
         run: |
           if [ -f history.json ]; then
@@ -63,6 +64,8 @@ jobs:
             if ! git diff --cached --quiet; then
               git commit -m "Update streaming history"
             fi
+          fi
+
 
             git pull --rebase origin main
             git push origin HEAD:main
