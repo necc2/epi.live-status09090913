@@ -75,7 +75,16 @@ jobs:
           cp index.html style.css app.js dist/
           touch dist/.nojekyll
           cp history.json dist/
-          cp gift_logs/events.jsonl dist/gift_logs/events.jsonl
+
+          # ギフト履歴を旧形式・新形式ともに公開
+          if [ -d gift_logs ]; then
+            cp -R gift_logs/. dist/gift_logs/
+          fi
+
+          # ギフト名一覧
+          if [ -f gift_names_en.json ]; then
+            cp gift_names_en.json dist/
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
