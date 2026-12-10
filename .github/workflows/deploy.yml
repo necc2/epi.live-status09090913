@@ -81,25 +81,9 @@ jobs:
             cp history.json dist/
           fi
 
-          # ギフト履歴
+          # ギフト履歴（すべてのファイルをコピー）
           if [ -d gift_logs ]; then
-
-            # 日付別・メンバー別履歴
-            for dir in gift_logs/????????; do
-              if [ -d "$dir" ]; then
-                cp -R "$dir" dist/gift_logs/
-              fi
-            done
-
-            # 旧形式の履歴
-            if [ -f gift_logs/events.jsonl ]; then
-              cp gift_logs/events.jsonl dist/gift_logs/
-            fi
-
-            # 過去ログのバックアップ
-            if [ -f gift_logs/events_backup_20261210.jsonl ]; then
-              cp gift_logs/events_backup_20261210.jsonl dist/gift_logs/
-            fi
+            cp -R gift_logs/. dist/gift_logs/
           fi
 
           # ギフト名一覧
