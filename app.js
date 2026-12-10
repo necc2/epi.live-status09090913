@@ -1373,7 +1373,7 @@ const backupRecords = await fetchBackupRecords();
     const combined = [];
     const seenIds = new Set();
 
-    for (const item of [...legacyRecords, ...newRecords]) {
+    for (const item of [...legacyRecords, ...backupRecords, ...newRecords]) {
       const id = item.record_id;
 
       if (id) {
