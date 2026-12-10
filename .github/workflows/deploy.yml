@@ -91,6 +91,11 @@ jobs:
           if [ -f gift_logs/events.jsonl ]; then
             cp gift_logs/events.jsonl dist/gift_logs/
           fi
+
+          # 過去ログのバックアップ
+          if [ -f gift_logs/events_backup_20261210.jsonl ]; then
+            cp gift_logs/events_backup_20261210.jsonl dist/gift_logs/
+          fi
           fi
 
           # ギフト名一覧
