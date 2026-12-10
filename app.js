@@ -743,6 +743,7 @@ setInterval(() => {
 // ==============================
 
 const GIFT_URL = "./gift_logs/events.jsonl";
+const GIFT_BACKUP_URL = "./gift_logs/events_backup_20261210.jsonl";
 
 const giftPage = document.getElementById("gift-page");
 const listPage = document.getElementById("list-page");
