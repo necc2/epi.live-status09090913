@@ -1092,7 +1092,7 @@ function setupGiftInterface() {
   const dateInput = document.getElementById("gift-date");
 
   if (dateInput.dataset.bound !== "true") {
-    dateInput.addEventListener("change", renderGiftData);
+    dateInput.addEventListener("change", loadGiftData);
     dateInput.dataset.bound = "true";
   }
 
