@@ -9,11 +9,13 @@ on:
     paths:
       - "creators.json"
       - "check_live.py"
+      - "main.py"
       - "requirements.txt"
       - "index.html"
       - "style.css"
       - "app.js"
-      - "gift_logs/events.jsonl"
+      - "gift_names_en.json"
+      - "gift_logs/**"
       - ".github/workflows/deploy.yml"
 
 permissions:
