@@ -837,10 +837,10 @@ function normalizeGiftRecord(item) {
   if (!creator) return item;
 
   return {
-    ...item,
-    creator_member_id: creator.member_id,
-    creator_name: creator.name
-  };
+   ...item,
+   creator_member_id: creator.member_id || item.creator_member_id,
+   creator_name: creator.name || item.creator_name
+　};
 }
 
 // ギフト詳細履歴の共通表示
