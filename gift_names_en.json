@@ -821,7 +821,21 @@
     "Gift Exchange cat": "",
     "Snow Rabbit": "",
     "Rising Dragon": "",
-    "Winter": ""
+    "Winter": "",
+    "Géminis I": "",
+    "Libra II": "",
+    "Aries I": "",
+    "Capricornio III": "",
+    "Tauro I": "",
+    "Leo II": "",
+    "Escorpio II": "",
+    "Virgo II": "",
+    "Acuario III": "",
+    "Piscis III": "",
+    "Sagitario III": "",
+    "Cáncer I": "",
+    "Sleigh Serenade": "",
+    "Carol Cookie": ""
   },
   "_note": "This file will be populated from the TikTok gift catalog by the monitor. Leave unknown Japanese translations as empty strings."
 }
