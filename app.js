@@ -1389,6 +1389,15 @@ const backupRecords = await fetchBackupRecords();
     allGiftRecords = combined.map(normalizeGiftRecord);
 
     renderGiftData();
+    console.log("【ギフト読込チェック】", {
+  メンバー数: creators.length,
+  メンバー別取得件数: memberResults.map((items, i) => ({
+    member: creators[i].member_id,
+    count: items.length
+  })),
+  新形式合計: newRecords.length,
+  読込後合計: allGiftRecords.length
+});
 
     console.log(
       "ギフト履歴読み込み完了:",
