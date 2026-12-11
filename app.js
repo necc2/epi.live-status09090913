@@ -1576,10 +1576,13 @@ function renderGiftData() {
       '<p class="message">この日のギフト記録はありません</p>';
   } else {
     giftHistory.innerHTML = records
-      .slice()
-      .reverse()
-      .map(renderGiftHistoryItem)
-      .join("");
+  .slice()
+  .sort((a, b) =>
+    new Date(b.timestamp).getTime() -
+    new Date(a.timestamp).getTime()
+  )
+  .map(renderGiftHistoryItem)
+  .join("");
   }
 
   // 贈り主を選択中なら、その人の履歴も更新
